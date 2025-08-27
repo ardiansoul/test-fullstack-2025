@@ -20,8 +20,8 @@ type User struct {
 	Password string `json:"password"`
 }
 
-func (s *AuthService) Login(email, password string) (string, error) {
-
+func (s *AuthService) Login(email string, password string) (string, error) {
+	fmt.Print(email, password, "email")
 	rdb := config.RedisConnection()
 	defer rdb.Close()
 	key := fmt.Sprintf("login_%s", email)
